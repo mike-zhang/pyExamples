@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- interval: 每个目标两次探测开始之间的最小间隔（秒），同一目标不重叠发送。 -->
+<!-- timeout: 单次 ping 等待时间（秒）；CentOS 的 ping -W 参数向上取整为整秒。 -->
+<!-- refresh: 控制台统计刷新间隔（秒）。 -->
+<!-- slow_threshold_ms: 慢包阈值（毫秒），必须为正数；省略时默认 30。 -->
+<!-- 成功回复的 RTT 严格大于阈值才计为 Slow，等于阈值不计；小于 1ms 等上界值不计慢包。 -->
+<!-- Slow% = 慢包数 / 成功收到的包数 * 100%；丢包和本地执行错误不计慢包。 -->
+<!-- Min(ms)、Avg(ms)、Max(ms) 均以毫秒为单位。 -->
+<!-- target 的 packet_size: ICMP 数据区长度（字节），不含 IP 和 ICMP 头；整数范围 0..65500。 -->
+<!-- 每个目标可单独设置；省略或留空时使用系统默认值：CentOS 56 字节，Windows 32 字节。 -->
+<!-- 面板 Size(B) 和 CSV 的 packet_size_bytes 记录数据区长度，包括默认值。 -->
+<!-- Linux 数据区小于 16 字节时可能没有 RTT；仍统计收发和丢包，但不计慢包或 RTT 汇总。 -->
+<!-- 慢包占比仍以全部成功收包数为分母；建议 packet_size 至少为 16 以便统计延迟。 -->
+<!-- log_dir: 日志目录，相对路径以本 XML 所在目录为基准，也可以使用绝对路径。 -->
+<!-- 请按实际网络修改 IP；建议同时监测本机、默认网关及发生丢包的目标。 -->
+<ping_monitor interval="1" timeout="2" refresh="1" slow_threshold_ms="30" log_dir="ping_logs">
+    <target name="本机回环，默认包长" ip="127.0.0.1" />
+    <target name="默认网关示例，请修改" ip="192.168.1.1" packet_size="64" />
+    <target name="目标主机示例，请修改" ip="192.168.1.2" packet_size="1400" />
+</ping_monitor>
